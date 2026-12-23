@@ -4,8 +4,8 @@ Guidelines for AI coding agents working on this repository.
 
 ## Project
 
-Film consultant — a Scala 3 web application exposing a single MCP server
-endpoint (`POST /mcp`) with tools for managing a movie library in Radarr.
+Film & TV consultant — a Scala 3 web application exposing two MCP server
+endpoints: `POST /mcp` (Radarr, movies) and `POST /sonarr-mcp` (Sonarr, TV series).
 
 ## Stack
 
@@ -14,15 +14,22 @@ endpoint (`POST /mcp`) with tools for managing a movie library in Radarr.
   structured concurrency, resiliency — no effect system
 - [Tapir](https://tapir.softwaremill.com) `tapir-netty-server-sync` — HTTP server
 - [Chimp](https://github.com/softwaremill/chimp) — MCP server and tool definitions
-- Tool implementations talk to the Radarr HTTP API over sttp.
+- Tool implementations talk to the Radarr/Sonarr HTTP APIs over sttp.
 - Toolchain (Mill, JDK, Metals) is pinned in `flake.nix`
 
-## Tools the MCP server exposes
+## Tools the MCP servers expose
 
+**Radarr** (`POST /mcp`):
 1. Search in Radarr
 2. Add to Radarr
 3. Get a movie's state in Radarr
 4. Delete a movie from Radarr
+
+**Sonarr** (`POST /sonarr-mcp`):
+1. Search in Sonarr
+2. Add to Sonarr
+3. Get a series' state in Sonarr
+4. Delete a series from Sonarr
 
 Tool implementations talk to the Radarr/Sonarr HTTP APIs over sttp.
 
@@ -42,6 +49,10 @@ Drop the `nix develop --command` prefix if you're already inside the dev shell.
 - `flake.nix` / `flake.lock` — pins Mill, JDK, and Metals versions
 - `build.mill` — Mill build definition
 - `consultant/` — application module; sources in `src`, tests in `test/src`
+  - `src/consultant/radarr/` — Radarr API client
+  - `src/consultant/sonarr/` — Sonarr API client
+  - `src/consultant/mcp/` — MCP server wiring (RadarrMcpServer, SonarrMcpServer)
+  - `src/consultant/Consultant.scala` — entry point, wires both MCP servers
 
 ## Code Style
 

@@ -1,15 +1,19 @@
 # Consultant
 
-A film consultant web service.
+A film & TV consultant web service.
 
-Consultant exposes an [MCP](https://modelcontextprotocol.io/) server at `POST /mcp`
-(built with [Chimp](https://github.com/softwaremill/chimp)) with four tools for
-[Radarr](https://radarr.video/): `search`, `add`, `get` and `delete`.
+Consultant exposes two [MCP](https://modelcontextprotocol.io/) servers
+(built with [Chimp](https://github.com/softwaremill/chimp)):
+
+- `POST /mcp` — four tools for [Radarr](https://radarr.video/) (movies): `search`, `add`, `get` and `delete`
+- `POST /sonarr-mcp` — four tools for [Sonarr](https://sonarr.tv/) (TV series): `search`, `add`, `get` and `delete`
 
 ## Configuration
 
 - `RADARR_API_KEY` (required) — Radarr API key; the server refuses to start without it
 - `RADARR_URL` — Radarr base URL (default `http://localhost:7878`)
+- `SONARR_API_KEY` (required) — Sonarr API key; the server refuses to start without it
+- `SONARR_URL` — Sonarr base URL (default `http://localhost:8989`)
 - `MCP_ALLOWED_HOSTS` — hostnames accepted in the `Host`/`Origin` headers of MCP
   requests, comma-separated (default: `localhost`, `127.0.0.1`, `::1`); `*` disables
   the check. Chimp rejects requests whose `Host` is not on the list (HTTP 403), so
@@ -31,7 +35,9 @@ Consultant exposes an [MCP](https://modelcontextprotocol.io/) server at `POST /m
 nix develop --command mill consultant.run
 ```
 
-The MCP endpoint is served on port 8080 at `POST /mcp`.
+The MCP endpoints are served on port 8080:
+- Radarr: `POST /mcp`
+- Sonarr: `POST /sonarr-mcp`
 
 ## Status
 
